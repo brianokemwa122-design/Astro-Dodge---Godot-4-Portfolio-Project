@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3 uid="uid://mainscene123"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 24.0
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.0352941, 0.0627451, 0.12549, 1)
+
+[node name="Stars" type="Node2D" parent="."]
+
+[node name="Player" type="Area2D" parent="."]
+position = Vector2(640, 600)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 360.0
+offset_bottom = 68.0
+text = "Score: 0"
+theme_override_font_sizes/font_size = 28
+
+[node name="BestLabel" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 360.0
+offset_bottom = 102.0
+text = "Best: 0"
+theme_override_font_sizes/font_size = 22
+modulate = Color(0.8, 0.87, 1, 0.85)
+
+[node name="MessageLabel" type="Label" parent="Hud"]
+offset_left = 248.0
+offset_top = 290.0
+offset_right = 1035.0
+offset_bottom = 452.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Move with WASD\nCollect stars, avoid meteors\nPress R to restart"
+theme_override_font_sizes/font_size = 34
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 0.9
+autostart = true
+
+[node name="StarTimer" type="Timer" parent="."]
+wait_time = 1.8
+autostart = true
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 8.0
+autostart = true
